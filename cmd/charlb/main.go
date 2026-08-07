@@ -1,12 +1,14 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
 	"net"
+	"strings"
 )
 
 func main() {
-
+	fmt.Println("Hi")
 	ln, err := net.Listen("tcp", ":9080")
 	if err != nil {
 		fmt.Println("There was an error")
@@ -18,10 +20,16 @@ func main() {
 		if err != nil {
 			return
 		}
-		go handleConn(&conn)
+		go handleConn(conn)
 	}
 }
 
-func handleConn(conn *net.Conn) {
-	fmt.Println("Connection accepted")
+func handleConn(conn net.Conn) {
+	defer conn.Close()
+	println("connected")
+	scanner := bufio.NewScanner(conn)
+	for scanner.Scan() {
+		line := scanner.Text()
+		fmt.Fprintln(conn, strings.ToUpper(line))
+	}
 }
