@@ -10,6 +10,7 @@ type Backend struct {
 	isAlive bool
 	mux     sync.RWMutex
 }
+
 type Balancer interface {
 	Next() *Backend
 	MarkStatus(target *url.URL, alive bool)
