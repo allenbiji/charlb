@@ -2,6 +2,8 @@ package ratelimit
 
 import (
 	"context"
+	"errors"
+	"net"
 	"time"
 )
 
@@ -40,6 +42,15 @@ func NewRateLimiter(rate time.Duration, burstLimit int) *RateLimiter {
 	startRateLimiter(ctx, rate, tokens)
 
 	return &RateLimiter{tokens: tokens, cancel: cancel}
+}
+
+func (rl *RateLimiter) Wrap(conn net.Conn) (net.Conn, error) {
+	select {
+	case <-rl.tokens:
+		return conn, nil
+	default:
+		return nil, errors.New("rate limit exceeded: too many connections")
+	}
 }
 
 func (rl *RateLimiter) Stop() {
