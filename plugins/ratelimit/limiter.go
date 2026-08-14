@@ -21,11 +21,11 @@ func startRateLimiter(ctx context.Context, rate time.Duration, tokens chan time.
 			select {
 			case <-ctx.Done():
 				return
-				//case t := <-ticker.C:
-				//	select {
-				//	case tokens <- t:
-				//	default:
-				//	}
+			case t := <-ticker.C:
+				select {
+				case tokens <- t:
+				default:
+				}
 			}
 		}
 	}()
