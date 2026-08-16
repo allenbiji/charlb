@@ -1,15 +1,6 @@
 package pool
 
-import (
-	"net/url"
-	"sync"
-)
-
-type Backend struct {
-	Address string
-	isAlive bool
-	mux     sync.RWMutex
-}
+import "net/url"
 
 type Balancer interface {
 	Next() *Backend
